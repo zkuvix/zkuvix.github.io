@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="straw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE08A"/>
+      <stop offset="1" stop-color="#D99A2B"/>
+    </linearGradient>
+    <linearGradient id="brim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD76A"/>
+      <stop offset="1" stop-color="#B87418"/>
+    </linearGradient>
+  </defs>
+  <!-- brim -->
+  <ellipse cx="100" cy="128" rx="92" ry="26" fill="url(#brim)" stroke="#3A2300" stroke-width="3"/>
+  <!-- crown -->
+  <path d="M56 124 C56 52 72 28 100 28 C128 28 144 52 144 124 Z" fill="url(#straw)" stroke="#3A2300" stroke-width="3"/>
+  <!-- straw weave -->
+  <g stroke="#9A6412" stroke-width="1.5" opacity="0.55" fill="none">
+    <path d="M66 70 Q100 62 134 70"/>
+    <path d="M62 84 Q100 76 138 84"/>
+    <path d="M60 100 Q100 92 140 100"/>
+    <path d="M100 30 L100 122"/>
+  </g>
+  <!-- red band -->
+  <path d="M56 98 Q100 110 144 98 L144 116 Q100 128 56 116 Z" fill="#D7261E" stroke="#3A0000" stroke-width="2"/>
+  <!-- ribbon knot -->
+  <circle cx="136" cy="112" r="5" fill="#8E130E" stroke="#3A0000" stroke-width="1.5"/>
+  <!-- highlight -->
+  <path d="M78 58 Q86 44 100 40" stroke="#FFF7D0" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+</svg>

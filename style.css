@@ -1,0 +1,248 @@
+/* ══════════════════════════════════════════════════════════════════════
+   By ishinoooModzHEN — style.css
+   One Piece / Straw Hat edition
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --red:    #D7261E;
+  --red2:   #FF3B30;
+  --gold:   #F2C14E;
+  --gold2:  #FFD76A;
+  --blue:   #2E8BE0;
+  --navy:   #06101E;
+  --cream:  #FFF4D6;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; overflow:hidden; }
+
+body {
+  display:flex; align-items:center; justify-content:center;
+  font-family:"Arial Black", Arial, Helvetica, sans-serif;
+  color:var(--cream);
+  background:radial-gradient(ellipse at 50% 30%, #0B2A4A 0%, #06101E 55%, #000 100%);
+}
+
+/* ── matrix canvas (ocean rain) ─────────────────────────────────── */
+#matrix {
+  position:fixed; top:0; left:0;
+  width:100%; height:100%;
+  z-index:0; opacity:0.22;
+}
+
+/* ── scanline overlay ────────────────────────────────────────────── */
+.scanlines {
+  position:fixed; top:0; left:0;
+  width:100%; height:100%;
+  z-index:1; pointer-events:none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px, transparent 2px,
+    rgba(0,0,0,0.18) 2px, rgba(0,0,0,0.18) 3px
+  );
+}
+
+/* ── HUD corner brackets ─────────────────────────────────────────── */
+.hud-tl, .hud-tr, .hud-bl, .hud-br {
+  position:fixed; z-index:3; pointer-events:none;
+  width:48px; height:48px;
+  border-color:var(--gold); border-style:solid;
+  opacity:0.8;
+}
+.hud-tl { top:14px; left:14px;  border-width:2px 0 0 2px; }
+.hud-tr { top:14px; right:14px; border-width:2px 2px 0 0; }
+.hud-bl { bottom:14px; left:14px;  border-width:0 0 2px 2px; }
+.hud-br { bottom:14px; right:14px; border-width:0 2px 2px 0; }
+
+/* corner dots */
+.hud-tl::after, .hud-tr::after, .hud-bl::after, .hud-br::after {
+  content:''; position:absolute;
+  width:6px; height:6px; background:var(--red2); border-radius:50%;
+  box-shadow:0 0 8px var(--red2);
+  animation:dotPulse 2s ease-in-out infinite;
+}
+.hud-tl::after { top:-3px; left:-3px; }
+.hud-tr::after { top:-3px; right:-3px; }
+.hud-bl::after { bottom:-3px; left:-3px; }
+.hud-br::after { bottom:-3px; right:-3px; }
+@keyframes dotPulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+/* ── side data strips (Berry / Bounty / Crew / Log Pose) ─────────── */
+.hud-left-strip, .hud-right-strip {
+  position:fixed; top:50%; transform:translateY(-50%);
+  z-index:3; pointer-events:none;
+  display:flex; flex-direction:column; gap:12px;
+  font:bold 9px/1 Arial, sans-serif;
+  letter-spacing:0.2em; color:#F2C14E88;
+}
+.hud-left-strip  { left:12px; align-items:flex-start; }
+.hud-right-strip { right:12px; align-items:flex-end; }
+.hud-left-strip  span, .hud-right-strip span {
+  animation:stripFlicker 3s step-start infinite;
+}
+.hud-left-strip  span:nth-child(2) { animation-delay:0.5s; }
+.hud-left-strip  span:nth-child(3) { animation-delay:1.0s; }
+.hud-left-strip  span:nth-child(4) { animation-delay:1.5s; }
+.hud-left-strip  span:nth-child(5) { animation-delay:2.0s; }
+.hud-right-strip span:nth-child(2) { animation-delay:0.3s; }
+.hud-right-strip span:nth-child(3) { animation-delay:0.9s; }
+.hud-right-strip span:nth-child(4) { animation-delay:1.4s; }
+.hud-right-strip span:nth-child(5) { animation-delay:1.8s; }
+@keyframes stripFlicker {
+  0%,80%,100%{opacity:0.35} 85%{opacity:0.95} 90%{opacity:0.35} 93%{opacity:0.8}
+}
+
+/* ── main card (Den Den Mushi style panel) ───────────────────────── */
+.content {
+  position:relative; z-index:2;
+  text-align:center;
+  padding:30px 36px 34px;
+  background:linear-gradient(180deg, rgba(11,42,74,0.92), rgba(4,10,20,0.94));
+  border:2px solid var(--gold);
+  border-radius:14px;
+  box-shadow:
+    0 0 0 4px #000,
+    0 0 0 6px var(--red),
+    0 0 36px rgba(242,193,78,0.35),
+    0 0 90px rgba(46,139,224,0.18),
+    inset 0 0 40px rgba(0,0,0,0.6);
+  max-width:600px; width:92%;
+}
+
+/* top scan line on card */
+.content::before {
+  content:'';
+  position:absolute; top:-2px; left:20px; right:20px;
+  height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);
+  animation:topScan 2.5s ease-in-out infinite;
+}
+@keyframes topScan { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+/* ── main Straw Hat logo ─────────────────────────────────────────── */
+.main-logo {
+  width:96px; height:auto; margin-bottom:12px;
+  filter:drop-shadow(0 0 10px #F2C14E88) drop-shadow(0 0 22px #D7261E55);
+  animation:mainLogoPulse 2.8s ease-in-out infinite;
+}
+@keyframes mainLogoPulse {
+  0%,100% { filter:drop-shadow(0 0 8px #F2C14E88) drop-shadow(0 0 18px #D7261E44); }
+  50%     { filter:drop-shadow(0 0 20px #FFD76Acc) drop-shadow(0 0 44px #D7261E88); }
+}
+
+/* ── glitch title ────────────────────────────────────────────────── */
+.title {
+  position:relative;
+  font-family:"Arial Black", Arial, Helvetica, sans-serif;
+  font-size:clamp(1.5rem,4.8vw,2.3rem);
+  font-weight:900;
+  letter-spacing:0.06em;
+  color:var(--gold2);
+  text-shadow:0 3px 0 var(--red), 0 0 14px rgba(242,193,78,0.6), 0 0 36px rgba(215,38,30,0.45);
+  margin-bottom:6px;
+  animation:glitch 5s infinite;
+}
+
+.title::before, .title::after {
+  content:attr(data-text);
+  position:absolute; left:0; right:0; top:0; overflow:hidden;
+}
+.title::before {
+  color:var(--blue); clip-path:inset(0 0 60% 0);
+  animation:glitch-top 5s infinite; opacity:0.55;
+}
+.title::after {
+  color:var(--red2); clip-path:inset(60% 0 0 0);
+  animation:glitch-bot 5s infinite; opacity:0.55;
+}
+@keyframes glitch {
+  0%,90%,100%{transform:none}
+  91%{transform:skewX(-2deg) translateX(3px)}
+  92%{transform:skewX(2deg)  translateX(-3px)}
+  93%{transform:none}
+  95%{transform:translateX(4px) skewX(1deg)}
+  97%{transform:translateX(-4px)}
+}
+@keyframes glitch-top {
+  0%,90%,100%{transform:none;clip-path:inset(0 0 70% 0)}
+  91%{transform:translateX(-5px);clip-path:inset(0 0 55% 0)}
+  93%{transform:translateX(5px); clip-path:inset(5% 0 60% 0)}
+}
+@keyframes glitch-bot {
+  0%,90%,100%{transform:none;clip-path:inset(70% 0 0 0)}
+  92%{transform:translateX(5px); clip-path:inset(60% 0 0 0)}
+  94%{transform:translateX(-5px);clip-path:inset(65% 0 0 5%)}
+}
+
+/* ── brand line ──────────────────────────────────────────────────── */
+.brand-line {
+  font-family:Arial, Helvetica, sans-serif;
+  font-size:0.8rem;
+  color:#9fb8d6;
+  letter-spacing:0.14em;
+  margin-bottom:14px;
+}
+.brand-line .author {
+  color:var(--gold);
+  font-weight:bold;
+  text-shadow:0 0 8px #F2C14E88;
+}
+
+/* ── subtitle ────────────────────────────────────────────────────── */
+.subtitle {
+  color:var(--red2);
+  font-family:Arial, Helvetica, sans-serif;
+  font-weight:bold;
+  font-size:clamp(0.65rem,1.8vw,0.85rem);
+  letter-spacing:0.12em;
+  margin-bottom:16px;
+  text-shadow:0 0 6px rgba(255,59,48,0.6);
+}
+
+/* ── status ──────────────────────────────────────────────────────── */
+.status {
+  color:var(--gold2);
+  font-family:Arial, Helvetica, sans-serif;
+  font-weight:bold;
+  font-size:clamp(0.7rem,1.8vw,0.9rem);
+  letter-spacing:0.1em;
+  min-height:1.4em;
+  margin-bottom:18px;
+  text-shadow:0 0 8px rgba(242,193,78,0.8);
+  animation:blink-caret 1.2s step-end infinite;
+}
+@keyframes blink-caret { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+/* ── launch button (Straw Hat style) ─────────────────────────────── */
+#startBtn {
+  position:relative; overflow:hidden;
+  background:linear-gradient(180deg, var(--red2), var(--red));
+  border:2px solid var(--gold2);
+  border-radius:8px;
+  color:var(--cream);
+  padding:12px 36px;
+  font-family:"Arial Black", Arial, sans-serif;
+  font-size:clamp(0.75rem,1.8vw,0.95rem);
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.18s;
+  text-shadow:0 2px 0 #3A0000;
+  box-shadow:0 4px 0 #6E0E09, 0 0 16px rgba(242,193,78,0.35);
+}
+#startBtn::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);
+  transform:translateX(-100%); transition:transform 0.5s;
+}
+#startBtn:hover::before { transform:translateX(100%); }
+#startBtn:hover, #startBtn:focus {
+  background:linear-gradient(180deg, var(--gold2), var(--gold));
+  color:#3A0000;
+  box-shadow:0 4px 0 #8A6A12, 0 0 28px rgba(255,215,106,0.7);
+  border-color:#FFF4D6;
+  text-shadow:none;
+  outline:none;
+}
+#startBtn:active { transform:translateY(2px); box-shadow:0 2px 0 #6E0E09; }
+#startBtn:disabled { opacity:0.6; cursor:default; }
